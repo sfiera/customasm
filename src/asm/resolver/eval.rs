@@ -397,6 +397,11 @@ pub fn eval_member(
     {
         decls.symbols.get(item_ref);
 
+        if query.member_name == "" {
+            let symbol = defs.symbols.get(item_ref);
+            return Ok(symbol.value.clone());
+        }
+
         let subsymbol_ref = decls.symbols.traverse(
             Some(item_ref),
             &[query.member_name]);

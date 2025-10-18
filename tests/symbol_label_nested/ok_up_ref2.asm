@@ -10,15 +10,23 @@ global1:
 ..local2_1:
 ...local3_1:
     ld global1 ; = 0x5500
+    ld . ; = 0x5500
     ld .local1_1 ; = 0x5500
+    ld .. ; = 0x5500
     ld ..local2_1 ; = 0x5500
+    ld ... ; = 0x5500
     ld ...local3_1 ; = 0x5500
+    ld .... ; = 0x5500
 ..local2_2:
 ...local3_1:
     ld global1 ; = 0x5500
+    ld . ; = 0x5500
+    ld .. ; = 0x5500
+    ld ... ; = 0x5510
+    ld .... ; = 0x5510
     ld .local1_1 ; = 0x5500
     ld ..local2_1 ; = 0x5500
-    ld ...local3_1 ; = 0x5508
-    ld ..local2_2 ; = 0x5508
-    ld ...local3_1 ; = 0x5508
+    ld ...local3_1 ; = 0x5510
+    ld ..local2_2 ; = 0x5510
+    ld ...local3_1 ; = 0x5510
     ld ..local2_1.local3_1 ; = 0x5500

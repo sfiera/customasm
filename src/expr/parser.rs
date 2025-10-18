@@ -544,7 +544,7 @@ impl<'a, 'src> ExpressionParser<'a, 'src>
 	fn parse_nested_label(&mut self) -> Result<expr::Expr, ()>
 	{
 		let tk_dot = self.walker.expect(self.report, syntax::TokenKind::Dot)?;
-		let mut nesting_span = tk_dot.span;
+		let mut member_span = tk_dot.span;
 		let mut hierarchy_level = 1;
 
 		loop
@@ -557,21 +557,23 @@ impl<'a, 'src> ExpressionParser<'a, 'src>
 			if let Some(tk_dot) = self.walker.maybe_expect(syntax::TokenKind::Dot)
 			{
 				hierarchy_level += 1;
-				nesting_span = nesting_span.join(tk_dot.span);
+				member_span = member_span.join(tk_dot.span);
 				continue;
 			}
 
 			break;
 		}
 
-		let tk_member = self.walker.expect(self.report, syntax::TokenKind::Identifier)?;
-		let member_name = self.walker.get_span_excerpt(tk_member.span).to_string();
-		let member_span = nesting_span.join(tk_member.span);
-		
+		let mut member_name = String::new();
+		if let Some(tk_member) = self.walker.maybe_expect(syntax::TokenKind::Identifier) {
+			member_name = self.walker.get_span_excerpt(tk_member.span).to_string();
+			member_span = member_span.join(tk_member.span);
+		}
+
 		Ok(expr::Expr::MemberAccess {
 			span: member_span,
 			lhs: Box::new(expr::Expr::NestingLevel {
-				span: nesting_span,
+				span: member_span,
 				nesting_level: hierarchy_level,
 			}),
 			member_name,
